@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build extension
+        run: npm run build
+
+      - name: Package VSIX
+        run: npx vsce package --no-dependencies
+
+      - name: Get version from tag
+        id: version
+        run: echo "version=${GITHUB_REF#refs/tags/v}" >> $GITHUB_OUTPUT
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Cursor Usage StatusBar v${{ steps.version.outputs.version }}
+          body: |
+            ## Cursor Usage StatusBar v${{ steps.version.outputs.version }}
+
+            ### 安装方式
+            1. 下载下方 `.vsix` 文件
+            2. 在 Cursor/VS Code 中执行：`code --install-extension cursor-usage-statusbar-${{ steps.version.outputs.version }}.vsix`
+
+            或在编辑器中：扩展面板 → `...` → 从 VSIX 安装
+          draft: false
+          prerelease: false
+          files: '*.vsix'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

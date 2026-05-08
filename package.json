@@ -1,0 +1,78 @@
+{
+  "name": "cursor-usage-statusbar",
+  "displayName": "Cursor Usage StatusBar",
+  "description": "Display Cursor AI usage quota in the editor status bar",
+  "version": "0.3.0",
+  "publisher": "internal",
+  "author": {
+    "name": "Leo Yan",
+    "email": "achilles822@icloud.com"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Cursor Usage",
+      "properties": {
+        "cursorUsage.cookie": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "WorkosCursorSessionToken cookie 值。格式：`userId::JWT`。获取方式：浏览器 DevTools → Application → Cookies → cursor.com → `WorkosCursorSessionToken`（需 URL decode）。"
+        },
+        "cursorUsage.refreshInterval": {
+          "type": "number",
+          "default": 300,
+          "minimum": 60,
+          "description": "自动刷新间隔（秒），最小值 60"
+        },
+        "cursorUsage.language": {
+          "type": "string",
+          "enum": ["zh", "en"],
+          "default": "zh",
+          "description": "界面语言 / UI Language",
+          "enumDescriptions": ["中文", "English"]
+        },
+        "cursorUsage.statusBarAlignment": {
+          "type": "string",
+          "enum": ["left", "right"],
+          "default": "right",
+          "description": "状态栏位置",
+          "enumDescriptions": ["左侧", "右侧"]
+        },
+        "cursorUsage.statusBarPriority": {
+          "type": "number",
+          "default": 100,
+          "description": "状态栏优先级（数值越大越靠前）"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "cursorUsage.refresh",
+        "title": "Cursor Usage: 立即刷新"
+      },
+      {
+        "command": "cursorUsage.openDashboard",
+        "title": "Cursor Usage: 打开用量面板"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "package": "vsce package --no-dependencies",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  },
+  "dependencies": {}
+}

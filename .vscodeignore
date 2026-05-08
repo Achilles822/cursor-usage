@@ -1,0 +1,17 @@
+.vscode/**
+.cursor/**
+src/**
+node_modules/**
+docs/**
+agent-tools/**
+agent-transcripts/**
+assets/**
+terminals/**
+mcps/**
+.gitignore
+tsconfig.json
+esbuild.config.mjs
+package-lock.json
+**/*.map
+debug-*.log
+*.vsix
