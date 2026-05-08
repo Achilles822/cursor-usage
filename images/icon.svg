@@ -1,32 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-  <!-- Background circle -->
-  <circle cx="64" cy="64" r="60" fill="#1a1a2e"/>
-  <circle cx="64" cy="64" r="56" fill="#16213e"/>
-
-  <!-- Gauge arc background -->
-  <path d="M 30 88 A 42 42 0 1 1 98 88" stroke="#2a2a4a" stroke-width="8" stroke-linecap="round" fill="none"/>
-
-  <!-- Gauge arc filled (gradient) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
   <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="arcFill" gradientUnits="userSpaceOnUse" x1="27.63" y1="85" x2="95.21" y2="35.9">
       <stop offset="0%" stop-color="#00d2ff"/>
-      <stop offset="100%" stop-color="#7b2ff7"/>
+      <stop offset="100%" stop-color="#9333ea"/>
     </linearGradient>
+    <radialGradient id="bgGrad" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#1e2a4a"/>
+      <stop offset="100%" stop-color="#0c1322"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
-  <path d="M 30 88 A 42 42 0 1 1 82 42" stroke="url(#g)" stroke-width="8" stroke-linecap="round" fill="none"/>
 
-  <!-- Needle -->
-  <line x1="64" y1="68" x2="82" y2="42" stroke="#e0e0e0" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="64" cy="68" r="5" fill="#e0e0e0"/>
+  <!-- Circular background -->
+  <circle cx="64" cy="64" r="64" fill="#0c1322"/>
+  <circle cx="64" cy="64" r="60" fill="url(#bgGrad)"/>
+  <circle cx="64" cy="64" r="56" fill="none" stroke="#1a2744" stroke-width="1"/>
 
-  <!-- Tick marks -->
-  <line x1="30" y1="88" x2="34" y2="84" stroke="#4a4a6a" stroke-width="2" stroke-linecap="round"/>
-  <line x1="24" y1="64" x2="30" y2="64" stroke="#4a4a6a" stroke-width="2" stroke-linecap="round"/>
-  <line x1="38" y1="36" x2="42" y2="40" stroke="#4a4a6a" stroke-width="2" stroke-linecap="round"/>
-  <line x1="64" y1="24" x2="64" y2="30" stroke="#4a4a6a" stroke-width="2" stroke-linecap="round"/>
-  <line x1="90" y1="36" x2="86" y2="40" stroke="#4a4a6a" stroke-width="2" stroke-linecap="round"/>
-  <line x1="98" y1="88" x2="94" y2="84" stroke="#4a4a6a" stroke-width="2" stroke-linecap="round"/>
+  <!-- Gauge Track: center=(64,64) r=42, from 150° CW to 30° = 240° sweep -->
+  <!-- 150°→(27.63, 85.00)  30°→(100.37, 85.00) -->
+  <!-- 240° > 180° → large-arc=1, sweep=1(CW) -->
+  <path d="M 27.63 85.00 A 42 42 0 1 1 100.37 85.00"
+        stroke="#1c2842" stroke-width="8" stroke-linecap="round" fill="none"/>
 
-  <!-- Lightning bolt -->
-  <path d="M 58 96 L 63 90 L 60 90 L 65 83 L 62 83 L 68 75 L 60 86 L 63 86 L 58 93 L 61 93 Z" fill="#ffd700" opacity="0.9"/>
+  <!-- Gauge Fill: SAME center, SAME r=42, from 150° CW to 318° = 168° sweep -->
+  <!-- 150°→(27.63, 85.00)  318°→(95.21, 35.90) -->
+  <!-- 168° < 180° → large-arc=0, sweep=1(CW) -->
+  <path d="M 27.63 85.00 A 42 42 0 0 1 95.21 35.90"
+        stroke="url(#arcFill)" stroke-width="8" stroke-linecap="round" fill="none"
+        filter="url(#glow)"/>
+
+  <!-- Tick marks: r_inner=35, r_outer=30 -->
+  <!-- 150° --> <line x1="33.69" y1="81.50" x2="38.02" y2="79.00" stroke="#2a3a5c" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- 190° --> <line x1="29.53" y1="57.92" x2="34.46" y2="58.79" stroke="#2a3a5c" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- 230° --> <line x1="41.50" y1="37.19" x2="44.72" y2="41.02" stroke="#2a3a5c" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- 270° --> <line x1="64.00" y1="29.00" x2="64.00" y2="34.00" stroke="#2a3a5c" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- 310° --> <line x1="86.50" y1="37.19" x2="83.28" y2="41.02" stroke="#2a3a5c" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- 350° --> <line x1="98.47" y1="57.92" x2="93.54" y2="58.79" stroke="#2a3a5c" stroke-width="1.5" stroke-linecap="round"/>
+  <!--  30° --> <line x1="94.31" y1="81.50" x2="89.98" y2="79.00" stroke="#2a3a5c" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Needle: center (64,64) → 318° at r=34 → (89.27, 41.25) -->
+  <line x1="64" y1="64" x2="89.27" y2="41.25"
+        stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Pivot -->
+  <circle cx="64" cy="64" r="5" fill="#e2e8f0"/>
+  <circle cx="64" cy="64" r="2" fill="#0c1322"/>
+
+  <!-- Lightning bolt below center -->
+  <path d="M 63 91 L 60 97 L 63 97 L 62 103 L 68 96 L 65 96 L 67 91 Z" fill="#facc15" opacity="0.85"/>
 </svg>

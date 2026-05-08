@@ -12,7 +12,7 @@ Display your Cursor AI usage quota directly in the editor status bar.
 - **Auto/Manual Refresh** — Configurable auto-refresh interval (default: 5 min), smart refresh on window focus, manual refresh with 30s cooldown
 - **Chinese/English Toggle** — Switch between Chinese and English UI language in settings, takes effect immediately
 - **Quick Action Menu** — Click status bar for quick access to refresh, dashboard, and settings
-- **Zero-config Auth** — Just set your Cookie, no additional setup required
+- **Simple Setup** — Just one Cookie to configure, no additional setup required
 
 ## Installation
 
