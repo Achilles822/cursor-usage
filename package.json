@@ -8,9 +8,14 @@
     "name": "Leo Yan",
     "email": "achilles822@icloud.com"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Achilles822/cursor-usage"
+  },
   "engines": {
     "vscode": "^1.85.0"
   },
+  "icon": "images/icon.png",
   "categories": ["Other"],
   "activationEvents": ["onStartupFinished"],
   "main": "./dist/extension.js",

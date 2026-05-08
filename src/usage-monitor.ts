@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
-import { ModelWatcher, ModelState } from './model-watcher';
-import { t, initLocale, setLocale } from './i18n';
+import { ModelWatcher } from './model-watcher';
+import { t, initLocale } from './i18n';
 
 const API_BASE = 'https://cursor.com';
 const COOLDOWN_MS = 30_000;

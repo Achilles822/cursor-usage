@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="60" fill="#1a1a2e"/>
+  <circle cx="64" cy="64" r="56" fill="#16213e"/>
+
+  <!-- Gauge arc background -->
+  <path d="M 30 88 A 42 42 0 1 1 98 88" stroke="#2a2a4a" stroke-width="8" stroke-linecap="round" fill="none"/>
+
+  <!-- Gauge arc filled (gradient) -->
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00d2ff"/>
+      <stop offset="100%" stop-color="#7b2ff7"/>
+    </linearGradient>
+  </defs>
+  <path d="M 30 88 A 42 42 0 1 1 82 42" stroke="url(#g)" stroke-width="8" stroke-linecap="round" fill="none"/>
+
+  <!-- Needle -->
+  <line x1="64" y1="68" x2="82" y2="42" stroke="#e0e0e0" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="64" cy="68" r="5" fill="#e0e0e0"/>
+
+  <!-- Tick marks -->
+  <line x1="30" y1="88" x2="34" y2="84" stroke="#4a4a6a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="24" y1="64" x2="30" y2="64" stroke="#4a4a6a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="38" y1="36" x2="42" y2="40" stroke="#4a4a6a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="64" y1="24" x2="64" y2="30" stroke="#4a4a6a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="90" y1="36" x2="86" y2="40" stroke="#4a4a6a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="98" y1="88" x2="94" y2="84" stroke="#4a4a6a" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Lightning bolt -->
+  <path d="M 58 96 L 63 90 L 60 90 L 65 83 L 62 83 L 68 75 L 60 86 L 63 86 L 58 93 L 61 93 Z" fill="#ffd700" opacity="0.9"/>
+</svg>

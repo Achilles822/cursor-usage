@@ -1,5 +1,7 @@
 .vscode/**
 .cursor/**
+.github/**
+.git/**
 src/**
 node_modules/**
 docs/**
@@ -12,6 +14,9 @@ mcps/**
 tsconfig.json
 esbuild.config.mjs
 package-lock.json
+pnpm-lock.yaml
+README.en.md
+images/icon.svg
 **/*.map
 debug-*.log
 *.vsix
